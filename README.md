@@ -30,6 +30,8 @@ Fleet-Sphere is a full-stack enterprise platform for managing vehicles, drivers,
 
 Fleet-Sphere is designed for logistics and fleet operations teams that need a single, role-aware command center. The platform enforces business workflows such as trip approval and dispatch, shipment delivery tracking, expense approval, invoice settlement, maintenance lifecycle management, and compliance monitoring.
 
+> **Repository layout:** the deployable application source lives in [`Fleet-Sphere/`](Fleet-Sphere/), with a matching professional README in both the repository root and the project folder.
+
 **Core goals:**
 - Real operational data from backend APIs (no dummy actions or hardcoded dashboard values).
 - Role-based access control for enterprise teams.
@@ -46,7 +48,7 @@ Fleet-Sphere is designed for logistics and fleet operations teams that need a si
 | **User Management** | Create/update/deactivate users, role assignment guards, self-deactivation and last-super-admin protections. |
 | **Vehicle Management** | Vehicle registry, status lifecycle, driver assignment/release, odometer updates, secure document uploads. |
 | **Driver Management** | Driver profiles, license verification, availability, performance scoring, activity history. |
-| **Trip Management** | Request → approve → assign → start → complete/cancel workflow with conflict and ownership checks. |
+| **Trip Management** | Request -> approve -> assign -> start -> complete/cancel workflow with conflict and ownership checks. |
 | **Routes & GPS** | Route blueprints, comparison, simulation, GPS positions, map visualization. |
 | **Fuel Management** | Fuel records, efficiency analytics, abnormal-consumption detection and alerts. |
 | **Maintenance** | Schedules, repair requests, maintenance records, spare parts inventory, due-date notifications. |
@@ -178,72 +180,76 @@ erDiagram
     INVOICES ||--o{ PAYMENTS : settled_by
 ```
 
-> Detailed ER documentation: [`docs/ER-diagram.md`](docs/ER-diagram.md)  
-> PostgreSQL DDL: [`database/schema.sql`](database/schema.sql)
+> Detailed ER documentation: [`docs/ER-diagram.md`](Fleet-Sphere/docs/ER-diagram.md)  
+> PostgreSQL DDL: [`database/schema.sql`](Fleet-Sphere/database/schema.sql)
 
 ---
 
 ## Project Structure
 
 ```text
-Fleet-Sphere/
-├── .github/workflows/          # CI pipeline
-├── backend/                    # Spring Boot application
-│   ├── .mvn/wrapper/           # Maven wrapper metadata
-│   ├── src/main/java/com/fleetsphere/
-│   │   ├── analytics/          # Dashboard/report aggregates
-│   │   ├── audit/              # Audit log entities/services/controllers
-│   │   ├── auth/               # Login/register/JWT auth flows
-│   │   ├── common/             # Shared DTOs, exceptions, utilities
-│   │   ├── compliance/         # Expiry compliance checks and alerts
-│   │   ├── config/             # OpenAPI/cache/scheduling/seed config
-│   │   ├── customers/          # Customer management
-│   │   ├── drivers/            # Driver profiles and verification
-│   │   ├── expenses/           # Expense submission and approvals
-│   │   ├── files/              # Secure file storage and validation
-│   │   ├── fuel/               # Fuel records and anomaly detection
-│   │   ├── invoices/           # Invoices, line items, payments
-│   │   ├── maintenance/        # Schedules, repairs, records, spare parts
-│   │   ├── notifications/      # In-app notifications
-│   │   ├── reports/            # CSV export endpoints/services
-│   │   ├── routes/             # Routes, GPS, simulation
-│   │   ├── security/           # JWT filter/config/user details
-│   │   ├── shipments/          # Shipment lifecycle and tracking
-│   │   ├── trips/              # Trip workflow/state machine
-│   │   ├── users/              # User and role management
-│   │   └── vehicles/           # Vehicle lifecycle and assignments
-│   ├── src/main/resources/     # application*.yml configs
-│   ├── src/test/java/com/fleetsphere/  # Integration and schema tests
-│   ├── Dockerfile
-│   ├── mvnw / mvnw.cmd
-│   └── pom.xml
-├── database/
-│   ├── schema.sql              # Generated PostgreSQL DDL
-│   └── seed.sql                # Optional seed/reference SQL
-├── docs/
-│   ├── architecture.md         # Architecture documentation
-│   └── ER-diagram.md           # Detailed ER diagram
-├── frontend/                   # React + TypeScript app
-│   ├── src/
-│   │   ├── api/                # API client/config
-│   │   ├── components/         # Layout/UI components
-│   │   ├── context/            # Auth context
-│   │   ├── lib/                # Helpers and formatters
-│   │   ├── pages/              # Feature pages
-│   │   ├── styles.css          # Global styles
-│   │   └── types.ts            # Shared TS types
-│   ├── Dockerfile
-│   ├── nginx.conf
-│   ├── package.json
-│   └── vite.config.ts
-├── .env.example
-├── docker-compose.yml
-├── LICENSE
-└── README.md
+FLEET-SPHERE/
+|-- .github/workflows/          # GitHub Actions CI pipeline
+|-- Fleet-Sphere/               # Deployable application source
+|   |-- backend/                # Spring Boot REST API
+|   |   |-- .mvn/wrapper/       # Maven wrapper metadata
+|   |   |-- src/main/java/com/fleetsphere/
+|   |   |   |-- analytics/      # Dashboard/report aggregates
+|   |   |   |-- audit/          # Audit log entities/services/controllers
+|   |   |   |-- auth/           # Login/register/JWT auth flows
+|   |   |   |-- common/         # Shared DTOs, exceptions, utilities
+|   |   |   |-- compliance/     # Expiry compliance checks and alerts
+|   |   |   |-- config/         # OpenAPI/cache/scheduling/seed config
+|   |   |   |-- customers/      # Customer management
+|   |   |   |-- drivers/        # Driver profiles and verification
+|   |   |   |-- expenses/       # Expense submission and approvals
+|   |   |   |-- files/          # Secure file storage and validation
+|   |   |   |-- fuel/           # Fuel records and anomaly detection
+|   |   |   |-- invoices/       # Invoices, line items, payments
+|   |   |   |-- maintenance/    # Schedules, repairs, records, spare parts
+|   |   |   |-- notifications/  # In-app notifications
+|   |   |   |-- reports/        # CSV export endpoints/services
+|   |   |   |-- routes/         # Routes, GPS, simulation
+|   |   |   |-- security/       # JWT filter/config/user details
+|   |   |   |-- shipments/      # Shipment lifecycle and tracking
+|   |   |   |-- trips/          # Trip workflow/state machine
+|   |   |   |-- users/          # User and role management
+|   |   |   `-- vehicles/       # Vehicle lifecycle and assignments
+|   |   |-- src/main/resources/ # application*.yml configs
+|   |   |-- src/test/java/      # Integration and schema tests
+|   |   |-- Dockerfile
+|   |   |-- mvnw / mvnw.cmd
+|   |   `-- pom.xml
+|   |-- database/
+|   |   |-- schema.sql          # Generated PostgreSQL DDL
+|   |   `-- seed.sql            # Optional seed/reference SQL
+|   |-- docs/
+|   |   |-- architecture.md     # Architecture documentation
+|   |   `-- ER-diagram.md       # Detailed ER diagram
+|   |-- frontend/               # React + TypeScript app
+|   |   |-- src/
+|   |   |   |-- api/            # API client/config
+|   |   |   |-- components/     # Layout/UI components
+|   |   |   |-- context/        # Auth context
+|   |   |   |-- lib/            # Helpers and formatters
+|   |   |   |-- pages/          # Feature pages
+|   |   |   |-- styles.css      # Global styles
+|   |   |   `-- types.ts        # Shared TS types
+|   |   |-- Dockerfile
+|   |   |-- nginx.conf
+|   |   |-- package.json
+|   |   `-- vite.config.ts
+|   |-- .env.example
+|   |-- .gitignore
+|   |-- docker-compose.yml
+|   |-- LICENSE
+|   `-- README.md               # Inner professional README
+|-- .gitignore
+|-- LICENSE
+`-- README.md                   # Outer professional README
 ```
 
 ---
-
 ## Requirements
 
 ### Local Development
@@ -286,14 +292,14 @@ cd FLEET-SPHERE
 #### Windows (PowerShell / CMD)
 
 ```powershell
-cd backend
+cd Fleet-Sphere/backend
 .\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
 #### macOS / Linux
 
 ```bash
-cd backend
+cd Fleet-Sphere/backend
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
@@ -304,7 +310,7 @@ Backend starts at: `http://localhost:8080`
 Open a new terminal:
 
 ```bash
-cd frontend
+cd Fleet-Sphere/frontend
 npm install
 npm run dev
 ```
@@ -316,7 +322,7 @@ The Vite dev server proxies `/api/**` to `http://localhost:8080`.
 ### 4. Production Frontend Build
 
 ```bash
-cd frontend
+cd Fleet-Sphere/frontend
 npm run build
 npm run preview
 ```
@@ -366,12 +372,14 @@ The Docker Compose stack runs PostgreSQL, Redis, backend, and Nginx frontend.
 ### Start Stack
 
 ```bash
+cd Fleet-Sphere
 JWT_SECRET=replace-with-a-strong-32-byte-secret docker compose up --build
 ```
 
 ### Windows PowerShell
 
 ```powershell
+cd Fleet-Sphere
 $env:JWT_SECRET="replace-with-a-strong-32-byte-secret"
 docker compose up --build
 ```
@@ -409,7 +417,7 @@ docker compose up --build
 ### Backend Tests
 
 ```bash
-cd backend
+cd Fleet-Sphere/backend
 # Windows
 .\mvnw.cmd test
 # macOS/Linux
@@ -419,7 +427,7 @@ cd backend
 ### Frontend Build Check
 
 ```bash
-cd frontend
+cd Fleet-Sphere/frontend
 npm run build
 ```
 
@@ -456,6 +464,6 @@ GitHub Actions workflow: `.github/workflows/ci.yml`
 
 ## License
 
-This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License**. See the [LICENSE](Fleet-Sphere/LICENSE) file for details.
 
 **Copyright (c) 2026 N J Bala Manikantan**
